@@ -134,6 +134,190 @@ const SEO_PAGES = [
       en: "Today's Live Wholesale Turmeric Rates",
     },
   },
+  {
+    pageKey: 'products',
+    title: {
+      mr: 'हळद उत्पादने व प्रकार | वायगाव, राजापुरी, सेलम, लकाडोंग - माऊली अ‍ॅग्रो',
+      hi: 'हल्दी उत्पाद एवं किस्में | वायगांव, राजापुरी, सेलम, लकडोंग - माउली एग्रो',
+      en: 'Wholesale Turmeric Varieties & Grades | Waigaon, Rajapuri, Salem - Mauli Agro',
+    },
+    description: {
+      mr: 'कच्ची हळद, पॉलिश कांड्या आणि कोल्ड-ग्राउंड हळद पावडर घाऊक दरात. उच्च कर्क्युमिन प्रमाणपत्र व पॅकेजिंग पर्यायांसह.',
+      hi: 'कच्ची हल्दी, पॉलिश फिंगर और कोल्ड-ग्राउंड हल्दी पाउडर थोक दर पर। लैब प्रमाणित करक्यूमिन और कस्टम पैकेजिंग के साथ।',
+      en: 'Explore raw, double-polished, and cold-ground turmeric varieties including Waigaon, Rajapuri, Salem, Alleppey & Lakadong with lab specs.',
+    },
+    keywords: {
+      mr: 'वायगाव हळद, राजापुरी हळद, सेलम हळद, हळद पावडर घाऊक, पॉलिश हळद',
+      hi: 'वायगांव हल्दी, राजापुरी हल्दी, सेलम हल्दी, हल्दी पाउडर थोक, पॉलिश हल्दी',
+      en: 'Waigaon turmeric wholesale, Rajapuri polished fingers, Salem turmeric, Lakadong high curcumin, turmeric powder bulk',
+    },
+    h1: {
+      mr: 'घाऊक हळद उत्पादने व श्रेणी',
+      hi: 'थोक हल्दी उत्पाद व श्रेणियाँ',
+      en: 'Wholesale Turmeric Varieties & Grades',
+    },
+  },
+  {
+    pageKey: 'about',
+    title: {
+      mr: 'आमच्याबद्दल | बाबाराव कदम - माऊली अ‍ॅग्रो वसमत, हिंगोली',
+      hi: 'हमारे बारे में | बाबाराव कदम - माउली एग्रो वसमत, हिंगोली',
+      en: 'About Mauli Agro | Babarao Kadam — Vasmat, Hingoli Turmeric Wholesaler',
+    },
+    description: {
+      mr: 'वसमत-हिंगोली येथे बाबाराव कदम यांच्या नेतृत्वाखालील रसायनमुक्त हळद प्रक्रिया, साठवणूक व देशव्यापी घाऊक पुरवठा केंद्र.',
+      hi: 'बाबाराव कदम के नेतृत्व में वसमत-हिंगोली में रसायन-मुक्त हल्दी प्रोसेसिंग, वेयरहाउसिंग और अखिल भारतीय थोक वितरण।',
+      en: 'Led by Babarao Kadam in Vasmat, Hingoli — farm-direct chemical-free turmeric procurement, steam curing, solar drying & B2B distribution.',
+    },
+    keywords: {
+      mr: 'माऊली अ‍ॅग्रो, बाबाराव कदम, वसमत हळद व्यापारी, हिंगोली हळद कारखाना',
+      hi: 'माउली एग्रो, बाबाराव कदम, वसमत हल्दी व्यापारी, हिंगोली हल्दी मिल',
+      en: 'Mauli Agro Hingoli, Babarao Kadam turmeric, Vasmat turmeric processing plant, Marathwada halad wholesale',
+    },
+    h1: {
+      mr: 'माऊली अ‍ॅग्रो — हिंगोलीचा विश्वासार्ह हळद वारसा',
+      hi: 'माउली एग्रो — हिंगोली की विश्वसनीय हल्दी विरासत',
+      en: 'About Mauli Agro — Hingoli Farm-Direct Turmeric Supply',
+    },
+  },
+  {
+    pageKey: 'quality',
+    title: {
+      mr: 'गुणवत्ता, FSSAI, APMC व प्रयोगशाळा प्रमाणपत्रे | माऊली अ‍ॅग्रो',
+      hi: 'गुणवत्ता, FSSAI, APMC व लैब सर्टिफिकेशन | माउली एग्रो',
+      en: 'Quality Testing, FSSAI, APMC & Curcumin Lab Reports | Mauli Agro',
+    },
+    description: {
+      mr: 'शून्य कृत्रिम रंग (Lead Chromate Free), <१०% आर्द्रता आणि ६%+ कर्क्युमिन HPLC प्रयोगशाळा तपासणी प्रमाणित हळद.',
+      hi: 'शून्य कृत्रिम रंग, नियंत्रित नमी (<10%) और प्रमाणित HPLC करक्यूमिन रिपोर्ट के साथ रसायन-मुक्त हल्दी गुणवत्ता मानक।',
+      en: 'Verified FSSAI, APMC Vasmat, GST compliance and NABL-grade HPLC curcumin, moisture & lead-chromate-free lab reports.',
+    },
+    keywords: {
+      mr: 'हळद गुणवत्ता प्रमाणपत्र, कर्क्युमिन चाचणी, रसायनमुक्त हळद, FSSAI हळद',
+      hi: 'हल्दी लैब टेस्ट रिपोर्ट, करक्यूमिन प्रतिशत, रसायन मुक्त हल्दी, FSSAI प्रमाणित',
+      en: 'curcumin HPLC report, chemical-free turmeric FSSAI, lead chromate free haldi, Vasmat APMC licence',
+    },
+    h1: {
+      mr: 'गुणवत्ता हमी व प्रयोगशाळा तपासणी',
+      hi: 'गुणवत्ता आश्वासन व लैब जांच',
+      en: 'Quality Standards & Lab Certifications',
+    },
+  },
+  {
+    pageKey: 'gallery',
+    title: {
+      mr: 'शेत ते गोदाम फोटो गॅलरी | माऊली अ‍ॅग्रो वसमत',
+      hi: 'खेत से वेयरहाउस फोटो गैलरी | माउली एग्रो वसमत',
+      en: 'Farm-to-Warehouse Processing Gallery | Mauli Agro',
+    },
+    description: {
+      mr: 'हळद काढणी, वाफवणे, सूर्यप्रकाशात वाळवणे, पॉलिशिंग, बारदान पॅकिंग आणि ट्रक लोडिंगचे वास्तविक छायाचित्रण.',
+      hi: 'हल्दी कटाई, भाप उबाल, सोलर सुखाने, पॉलिशिंग, बोरी पैकिंग और ट्रक लोडिंग की वास्तविक तस्वीरें।',
+      en: 'Real photography of harvesting, steam boiling, solar drying, rotary polishing, gunny packing, and bulk truck dispatch.',
+    },
+    keywords: {
+      mr: 'हळद प्रक्रिया फोटो, वसमत हळद गोदाम, माऊली अ‍ॅग्रो गॅलरी',
+      hi: 'हल्दी प्रोसेसिंग फोटो, वसमत हल्दी गोदाम, माउली एग्रो गैलरी',
+      en: 'turmeric processing photos, Vasmat warehouse gallery, Mauli Agro dispatch',
+    },
+    h1: {
+      mr: 'प्रक्रिया व गोदाम गॅलरी',
+      hi: 'प्रोसेसिंग व वेयरहाउस गैलरी',
+      en: 'Harvest, Processing & Dispatch Gallery',
+    },
+  },
+  {
+    pageKey: 'blog',
+    title: {
+      mr: 'हळद बाजार अहवाल व शेती मार्गदर्शन ब्लॉग | माऊली अ‍ॅग्रो',
+      hi: 'हल्दी मंडी विश्लेषण व कृषि ब्लॉग | माउली एग्रो',
+      en: 'Turmeric Market Reports & Sourcing Guides | Mauli Agro Blog',
+    },
+    description: {
+      mr: 'वसमत व सांगली हळद मंडी आवक विश्लेषण, निर्यात दर्जा माहिती आणि हळद साठवणूक टिप्स वाचा.',
+      hi: 'वसमत व सांगली मंडी आवक अपडेट, एक्सपोर्ट ग्रेड मानक और हल्दी भंडारण गाइड पढ़ें।',
+      en: 'Weekly Vasmat APMC arrival trends, export curcumin benchmarks, and wholesale procurement insights.',
+    },
+    keywords: {
+      mr: 'हळद बाजार विश्लेषण, वसमत मंडी अहवाल, हळद शेती माहिती',
+      hi: 'हल्दी मार्केट रिपोर्ट, मंडी आवक विश्लेषण, हल्दी खरीद गाइड',
+      en: 'turmeric market news India, Vasmat APMC arrival report, bulk haldi buying guide',
+    },
+    h1: {
+      mr: 'हळद मंडी अहवाल व मार्गदर्शन',
+      hi: 'हल्दी मंडी विश्लेषण व गाइड',
+      en: 'Market Insights & Wholesale Sourcing Blog',
+    },
+  },
+  {
+    pageKey: 'contact',
+    title: {
+      mr: 'संपर्क व घाऊक कोटेशन | माऊली अ‍ॅग्रो, मळवटा, वसमत (+91 9822558922)',
+      hi: 'संपर्क व थोक कोटेशन | माउली एग्रो, वसमत, हिंगोली (+91 9822558922)',
+      en: 'Contact Mauli Agro | Wholesale Turmeric Desk, Vasmat, Hingoli',
+    },
+    description: {
+      mr: 'थेट घाऊक ऑर्डर, नमुना पार्सल व दराच्या कोटेशनसाठी बाबाराव कदम (+91 9822558922 / +91 7447239908) यांच्याशी संपर्क साधा.',
+      hi: 'थोक ऑर्डर, सैंपल पार्सल और बल्क कोटेशन के लिए बाबाराव कदम (+91 9822558922 / +91 7447239908) से संपर्क करें।',
+      en: 'Reach Babarao Kadam at Gat No. 44, Nanded Road, Malvata, Vasmat, Dist. Hingoli (+91 9822558922) for bulk turmeric inquiries.',
+    },
+    keywords: {
+      mr: 'माऊली अ‍ॅग्रो संपर्क, वसमत हळद पत्ता, बाबाराव कदम फोन नंबर',
+      hi: 'माउली एग्रो संपर्क, वसमत हल्दी पता, बाबाराव कदम मोबाइल नंबर',
+      en: 'Mauli Agro phone number, Babarao Kadam Hingoli address, wholesale turmeric inquiry Maharashtra',
+    },
+    h1: {
+      mr: 'संपर्क आणि घाऊक चौकशी',
+      hi: 'संपर्क और थोक पूछताछ',
+      en: 'Contact & Wholesale Inquiry',
+    },
+  },
+  {
+    pageKey: 'credits',
+    title: {
+      mr: 'निर्माता श्रेय व ग्राहक हस्तांतरण दस्तऐवज | माऊली अ‍ॅग्रो',
+      hi: 'डेवलपर क्रेडिट व क्लाइंट हैंडओवर गाइड | माउली एग्रो',
+      en: 'Developer Credits, Free-Hosting Stack & Client Handover | Mauli Agro',
+    },
+    description: {
+      mr: 'वेबसाइट निर्मिती गौरी तावडे, मराठी व इंग्रजी अ‍ॅडमिन मार्गदर्शिका, डेटाबेस बॅकअप व ग्राहक हस्तांतरण तपासणी.',
+      hi: 'वेबसाइट निर्माण गौरी तावडे, द्विभाषी एडमिन गाइड, फ्री होस्टिंग स्टैक और क्लाइंट हैंडओवर डॉक्यूमेंटेशन।',
+      en: 'Website built by Gauri Tawade — bilingual admin manual, client-owned free hosting infrastructure, UAT sign-off & backup guide.',
+    },
+    keywords: {
+      mr: 'माऊली अ‍ॅग्रो हस्तांतरण, अ‍ॅडमिन मार्गदर्शिका, गौरी तावडे',
+      hi: 'माउली एग्रो हैंडओवर, एडमिन गाइड, गौरी तावडे',
+      en: 'Mauli Agro handover documentation, Website built by Gauri Tawade, UAT checklist',
+    },
+    h1: {
+      mr: 'निर्माता आणि हस्तांतरण दस्तऐवज',
+      hi: 'डेवलपर क्रेडिट व हैंडओवर',
+      en: 'Credits & Client Handover Pack',
+    },
+  },
+  {
+    pageKey: 'search',
+    title: {
+      mr: 'हळद प्रकार, भाव व प्रमाणपत्रे शोधा | माऊली अ‍ॅग्रो',
+      hi: 'हल्दी किस्में, भाव व प्रमाणपत्र खोजें | माउली एग्रो',
+      en: 'Search Turmeric Varieties, Rates & Articles | Mauli Agro',
+    },
+    description: {
+      mr: 'मराठी, हिंदी आणि इंग्रजीमध्ये हळद प्रकार, आजचे मंडी भाव, गुणवत्ता अहवाल व ब्लॉग शोधा.',
+      hi: 'मराठी, हिंदी और अंग्रेजी में हल्दी किस्में, आज के मंडी भाव, लैब रिपोर्ट और ब्लॉग खोजें।',
+      en: 'Multilingual typo-tolerant search across wholesale turmeric grades, live Vasmat APMC rates, FAQs, and blogs.',
+    },
+    keywords: {
+      mr: 'हळद शोध, आजचा भाव शोध, हळद प्रकार',
+      hi: 'हल्दी खोज, आज का भाव खोज, हल्दी प्रकार',
+      en: 'turmeric search, halad rate search, Mauli Agro catalog search',
+    },
+    h1: {
+      mr: 'हळद व बाजारभाव शोध',
+      hi: 'हल्दी व मंडी भाव खोज',
+      en: 'Search Turmeric & Live Rates',
+    },
+  },
 ];
 
 const PRODUCTS_DATA = [
@@ -487,14 +671,11 @@ async function runSeedInternal(): Promise<void> {
         .onConflictDoNothing({ target: translations.key });
     }
 
-    // 3. SEO Meta (JSONB)
-    const seoCount = (await db.select({ cnt: sql<number>`count(*)::int` }).from(seoMeta))[0]?.cnt || 0;
-    if (seoCount === 0) {
-      await db
-        .insert(seoMeta)
-        .values(SEO_PAGES)
-        .onConflictDoNothing({ target: seoMeta.pageKey });
-    }
+    // 3. SEO Meta (JSONB) — insert missing page keys safely without overwriting admin-edited SEO entries
+    await db
+      .insert(seoMeta)
+      .values(SEO_PAGES)
+      .onConflictDoNothing({ target: seoMeta.pageKey });
 
     // 4. Products + Rates + 30-day Rate History + Product Images
     const prodCount = (await db.select({ cnt: sql<number>`count(*)::int` }).from(products))[0]?.cnt || 0;

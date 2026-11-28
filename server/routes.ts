@@ -574,6 +574,66 @@ export function createApiRouter(broadcast: WsBroadcaster) {
     })
   );
 
+  // Public Dynamic Multilingual SEO Metadata lookup from PostgreSQL (seo_meta + products)
+  router.get(
+    '/seo',
+    asyncHandler(async (req, res) => {
+      const rawLang = String(req.query.lang || 'mr');
+      const lang: 'mr' | 'hi' | 'en' = rawLang === 'hi' || rawLang === 'en' ? rawLang : 'mr';
+      const pageKey = req.query.pageKey ? String(req.query.pageKey).trim().slice(0, 64) : '';
+      const productSlug = req.query.productSlug ? String(req.query.productSlug).trim().slice(0, 128) : '';
+
+      res.setHeader('Cache-Control', 'no-store');
+
+      if (!pageKey) {
+        const rows = await db.select().from(seoMeta);
+        res.json({
+          lang,
+          items: rows.map((s) => ({
+            page_key: s.pageKey,
+            lang,
+            title: s.title?.[lang] || '',
+            description: s.description?.[lang] || '',
+            keywords: s.keywords?.[lang] || '',
+            h1: s.h1?.[lang] || '',
+            updated_at: s.updatedAt.toISOString(),
+          })),
+        });
+        return;
+      }
+
+      if (pageKey === 'products' && productSlug) {
+        const prodRows = await db.select().from(products).where(eq(products.slug, productSlug)).limit(1);
+        const prod = prodRows[0];
+        if (prod) {
+          const fallbackPage = (await db.select().from(seoMeta).where(eq(seoMeta.pageKey, 'products')).limit(1))[0];
+          res.json({
+            page_key: pageKey,
+            product_slug: prod.slug,
+            lang,
+            title: prod.seoTitle?.[lang] || prod.title?.[lang] || fallbackPage?.title?.[lang] || '',
+            description: prod.seoDesc?.[lang] || prod.description?.[lang] || fallbackPage?.description?.[lang] || '',
+            keywords: prod.seoKeywords?.[lang] || fallbackPage?.keywords?.[lang] || '',
+            h1: prod.title?.[lang] || fallbackPage?.h1?.[lang] || '',
+            updated_at: prod.updatedAt.toISOString(),
+          });
+          return;
+        }
+      }
+
+      const row = (await db.select().from(seoMeta).where(eq(seoMeta.pageKey, pageKey)).limit(1))[0];
+      res.json({
+        page_key: pageKey,
+        lang,
+        title: row?.title?.[lang] || '',
+        description: row?.description?.[lang] || '',
+        keywords: row?.keywords?.[lang] || '',
+        h1: row?.h1?.[lang] || '',
+        updated_at: row?.updatedAt ? row.updatedAt.toISOString() : null,
+      });
+    })
+  );
+
   router.get(
     '/rates',
     asyncHandler(async (_req, res) => {

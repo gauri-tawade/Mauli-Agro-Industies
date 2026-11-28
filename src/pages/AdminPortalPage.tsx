@@ -1969,12 +1969,42 @@ export const AdminPortalPage: React.FC = () => {
             >
               <h2 className="font-display text-lg font-bold text-[#3E2723]">Google SEO Title, Description & Keywords Editor</h2>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <select value={seoForm.page_key} onChange={(e) => setSeoForm({ ...seoForm, page_key: e.target.value })} className="rounded-lg border border-[#D7CCB8] px-3 py-2 text-xs">
-                  {['home', 'rates', 'products', 'about', 'quality', 'gallery', 'blog', 'contact'].map((pk) => (
+                <select
+                  value={seoForm.page_key}
+                  onChange={(e) => {
+                    const nextPage = e.target.value;
+                    const existing = seoMeta.find((s) => s.page_key === nextPage && s.lang === seoForm.lang);
+                    setSeoForm({
+                      page_key: nextPage,
+                      lang: seoForm.lang,
+                      title: existing?.title || '',
+                      description: existing?.description || '',
+                      keywords: existing?.keywords || '',
+                      h1: existing?.h1 || '',
+                    });
+                  }}
+                  className="rounded-lg border border-[#D7CCB8] px-3 py-2 text-xs"
+                >
+                  {['home', 'rates', 'products', 'about', 'quality', 'gallery', 'blog', 'contact', 'credits', 'search'].map((pk) => (
                     <option key={pk} value={pk}>Page: {pk}</option>
                   ))}
                 </select>
-                <select value={seoForm.lang} onChange={(e) => setSeoForm({ ...seoForm, lang: e.target.value })} className="rounded-lg border border-[#D7CCB8] px-3 py-2 text-xs">
+                <select
+                  value={seoForm.lang}
+                  onChange={(e) => {
+                    const nextLang = e.target.value;
+                    const existing = seoMeta.find((s) => s.page_key === seoForm.page_key && s.lang === nextLang);
+                    setSeoForm({
+                      page_key: seoForm.page_key,
+                      lang: nextLang,
+                      title: existing?.title || '',
+                      description: existing?.description || '',
+                      keywords: existing?.keywords || '',
+                      h1: existing?.h1 || '',
+                    });
+                  }}
+                  className="rounded-lg border border-[#D7CCB8] px-3 py-2 text-xs"
+                >
                   <option value="mr">Marathi (mr)</option>
                   <option value="hi">Hindi (hi)</option>
                   <option value="en">English (en)</option>

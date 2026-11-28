@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { BusinessInfo, Lang, Product, SEOMeta } from '../types.ts';
 
 interface SEOOptions {
@@ -34,7 +34,57 @@ const PAGE_LABELS: Record<string, Record<Lang, string>> = {
   notfound: { mr: 'पृष्ठ सापडले नाही', hi: 'पृष्ठ नहीं मिला', en: 'Not Found' },
 };
 
+interface RemoteSEOResponse {
+  page_key?: string;
+  lang?: Lang;
+  title?: string;
+  description?: string;
+  keywords?: string;
+  h1?: string;
+}
+
 export function useSEO({ lang, pageKey, seoMetaList, customTitle, customDescription, product, productRate, business }: SEOOptions) {
+  const [remoteSeo, setRemoteSeo] = useState<RemoteSEOResponse | null>(null);
+  const productSlug = product?.slug || '';
+
+  // Apply <html lang> immediately when selected language changes
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  // Dynamically fetch translated title, description, and keywords from PostgreSQL for (pageKey, lang)
+  useEffect(() => {
+    const controller = new AbortController();
+    let cancelled = false;
+    setRemoteSeo(null);
+
+    const params = new URLSearchParams({ pageKey, lang });
+    if (pageKey === 'products' && productSlug) {
+      params.set('productSlug', productSlug);
+    }
+
+    fetch(`/api/seo?${params.toString()}`, {
+      signal: controller.signal,
+      cache: 'no-store',
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: RemoteSEOResponse | null) => {
+        if (!cancelled && data && data.lang === lang) {
+          setRemoteSeo(data);
+        }
+      })
+      .catch((err) => {
+        if ((err as Error).name !== 'AbortError') {
+          // Graceful fallback to seoMetaList / defaults when offline
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [lang, pageKey, productSlug, seoMetaList]);
+
   useEffect(() => {
     document.documentElement.lang = lang;
 
@@ -56,13 +106,26 @@ export function useSEO({ lang, pageKey, seoMetaList, customTitle, customDescript
       hi: 'खेत से सीधे रसायन-मुक्त हल्दी (वायगांव, सेलम, राजापुरी, लकडोंग) थोक सप्लाई और हिंगोली मंडी के ताजा भाव।',
       en: 'Farm-fresh, chemical-free wholesale turmeric supplier in Hingoli, Maharashtra. Check today’s live turmeric rates & bulk quotes.',
     };
+    const defaultKeywordsByLang: Record<Lang, string> = {
+      mr: 'हळद घाऊक भाव, आजचा हळद भाव, वसमत हळद मंडी, माऊली अ‍ॅग्रो हिंगोली',
+      hi: 'हल्दी थोक भाव, आज का हल्दी भाव, हिंगोली हल्दी मंडी, माउली एग्रो',
+      en: 'wholesale turmeric Maharashtra, turmeric rate today, turmeric distributor Hingoli, Mauli Agro',
+    };
 
-    const title = customTitle || match?.title || (lang === 'en' ? business?.default_seo_title : undefined) || defaultTitleByLang[lang];
-    const description =
-      customDescription ||
-      match?.description ||
-      (lang === 'en' ? business?.default_seo_desc : undefined) ||
-      defaultDescByLang[lang];
+    const dbTitle = remoteSeo?.title?.trim() || match?.title?.trim() || '';
+    const dbDescription = remoteSeo?.description?.trim() || match?.description?.trim() || '';
+    const dbKeywords = remoteSeo?.keywords?.trim() || match?.keywords?.trim() || '';
+
+    const preserveCustom = pageKey === 'search' || (pageKey === 'rates' && Boolean(customTitle));
+    const title = preserveCustom
+      ? customTitle || dbTitle || defaultTitleByLang[lang]
+      : dbTitle || customTitle || (lang === 'en' ? business?.default_seo_title : undefined) || defaultTitleByLang[lang];
+
+    const description = preserveCustom
+      ? customDescription || dbDescription || defaultDescByLang[lang]
+      : dbDescription || customDescription || (lang === 'en' ? business?.default_seo_desc : undefined) || defaultDescByLang[lang];
+
+    const keywords = dbKeywords || defaultKeywordsByLang[lang];
 
     document.title = title;
 
@@ -85,6 +148,7 @@ export function useSEO({ lang, pageKey, seoMetaList, customTitle, customDescript
     const canonicalUrl = origin + window.location.pathname;
 
     setMeta('meta[name="description"]', 'content', description);
+    setMeta('meta[name="keywords"]', 'content', keywords);
     setMeta('meta[property="og:site_name"]', 'content', brandName);
     setMeta('meta[property="og:title"]', 'content', title);
     setMeta('meta[property="og:description"]', 'content', description);
@@ -95,13 +159,6 @@ export function useSEO({ lang, pageKey, seoMetaList, customTitle, customDescript
 
     const noIndexPage = pageKey === 'search' || pageKey === 'dashboard' || pageKey === 'admin';
     setMeta('meta[name="robots"]', 'content', noIndexPage ? 'noindex, follow' : 'index, follow');
-
-    const keywordsEl = document.querySelector('meta[name="keywords"]');
-    if (match?.keywords) {
-      setMeta('meta[name="keywords"]', 'content', match.keywords);
-    } else if (keywordsEl) {
-      keywordsEl.remove();
-    }
 
     // Keep og:locale:alternate synced for the two non-active languages
     document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((node) => node.remove());
@@ -249,5 +306,5 @@ export function useSEO({ lang, pageKey, seoMetaList, customTitle, customDescript
     } else {
       script.textContent = JSON.stringify(breadcrumbLd);
     }
-  }, [lang, pageKey, seoMetaList, customTitle, customDescription, product, productRate, business]);
+  }, [lang, pageKey, seoMetaList, remoteSeo, customTitle, customDescription, product, productRate, business]);
 }
