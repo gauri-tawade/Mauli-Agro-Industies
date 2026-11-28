@@ -84,10 +84,16 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
-    server: {
-      hmr: false as const,
-      ws: false as const,
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
-    },
+    
+server: {
+  allowedHosts: [
+    'mauli-agro-industies.onrender.com',
+    'mauli-agro.onrender.com',
+  ],
+  hmr: false as const,
+  ws: false as const,
+  watch: process.env.DISABLE_HMR === 'true' ? null : {},
+},
+
   };
 });
